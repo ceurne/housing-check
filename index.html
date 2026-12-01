@@ -1099,6 +1099,19 @@ select{font:inherit;border:1px solid var(--line);background:var(--sunk);color:va
     &lt;div class=&quot;refnote&quot; id=&quot;refnote&quot;&gt;&lt;/div&gt;
   &lt;/section&gt;
 
+  &lt;section class=&quot;panel&quot; id=&quot;bufPanel&quot;&gt;
+    &lt;div class=&quot;sechead&quot; style=&quot;align-items:flex-start&quot;&gt;
+      &lt;div&gt;&lt;h2 data-t=&quot;bufH&quot;&gt;&lt;/h2&gt;&lt;p class=&quot;lead&quot; data-t=&quot;bufLead&quot; style=&quot;margin:4px 0 0&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+      &lt;button class=&quot;btn&quot; id=&quot;bufToggle&quot; aria-pressed=&quot;false&quot;&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;legend&quot;&gt;
+      &lt;span&gt;&lt;i style=&quot;background:var(--good)&quot;&gt;&lt;/i&gt;&lt;span data-t=&quot;legHolds&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span&gt;&lt;i style=&quot;background:var(--bad)&quot;&gt;&lt;/i&gt;&lt;span data-t=&quot;legFalls&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span&gt;&lt;i style=&quot;background:var(--shock);height:12px;width:3px&quot;&gt;&lt;/i&gt;&lt;span data-t=&quot;legRate&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;chartbox&quot; id=&quot;bufChart&quot;&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
   &lt;section style=&quot;display:flex;flex-direction:column;gap:12px&quot;&gt;
     &lt;div class=&quot;sechead&quot;&gt;
       &lt;div&gt;&lt;h2 data-t=&quot;clientsH&quot;&gt;&lt;/h2&gt;&lt;span class=&quot;eyebrow&quot; data-t=&quot;clientsHint&quot;&gt;&lt;/span&gt;&lt;/div&gt;
@@ -1155,7 +1168,7 @@ const T={
   clientsH:&quot;Advies per groep&quot;,clientsHint:&quot;Vul per groep de klant en het geadviseerde woningnummer in · klik op een kaart voor de detailanalyse&quot;,
   reset:&quot;Voorbeelden terugzetten&quot;,add:&quot;+ Advies van een groep toevoegen&quot;,remove:&quot;Verwijderen&quot;,
   inc:&quot;Groep&quot;,own:&quot;Klant&quot;,price:&quot;Woningnummer&quot;,noHome:&quot;Vul een woning in&quot;,unknown:&quot;Onbekend woningnummer&quot;,fits:&quot;Past bij alle wensen&quot;,gives:&quot;Geeft op: {w}&quot;,misses:&quot;Mist: {w}&quot;,enterHome:&quot;Typ het woningnummer dat deze groep heeft geadviseerd (bijv. NH-057).&quot;,
-  maxMonthly:&quot;Max. maandlast&quot;,monthly:&quot;Maandlast woning&quot;,maxMortgage:&quot;Max. hypotheek&quot;,maxPrice:&quot;Max. koopprijs&quot;,room:&quot;Ruimte p/m&quot;,
+  maxMonthly:&quot;Max. maandlast&quot;,monthly:&quot;Maandlast woning&quot;,maxMortgage:&quot;Max. hypotheek&quot;,maxPrice:&quot;Max. koopprijs&quot;,room:&quot;Buffer per maand&quot;,
   ok:&quot;Betaalbaar&quot;,no:&quot;Niet betaalbaar&quot;,was:&quot;Was: {v}&quot;,
   cmpH:&quot;Maximale koopprijs tegenover vraagprijs&quot;,cmpLead:&quot;De balk is wat de klant maximaal kan betalen (hypotheek + eigen geld). Het streepje is de vraagprijs. Valt het streepje buiten de balk, dan past de woning niet.&quot;,
   legMax:&quot;Max. koopprijs&quot;,legPrice:&quot;Vraagprijs&quot;,detailEyebrow:&quot;Detailanalyse&quot;,choose:&quot;Klant&quot;,
@@ -1169,7 +1182,10 @@ const T={
   p_rate:&quot;Hypotheekrente (basis)&quot;,p_rate_h:&quot;Leerlingen zoeken een actuele rente op&quot;,
   p_quote:&quot;Woonquote&quot;,p_quote_h:&quot;Deel van bruto inkomen voor woonlasten&quot;,
   p_term:&quot;Looptijd&quot;,p_term_h:&quot;Annuïteitenhypotheek&quot;,p_pg:&quot;Huizenprijsgroei per jaar&quot;,p_pg_h:&quot;Exponentieel toegepast&quot;,
-  p_ig:&quot;Inkomensgroei per jaar&quot;,p_ig_h:&quot;Lineair: vast bedrag per jaar&quot;,yrs:&quot;jaar&quot;},
+  p_ig:&quot;Inkomensgroei per jaar&quot;,p_ig_h:&quot;Lineair: vast bedrag per jaar&quot;,yrs:&quot;jaar&quot;,
+  bufH:&quot;Buffer per groep&quot;,bufLead:&quot;Tot welke rente blijft het geadviseerde huis betaalbaar? Van kleinste naar grootste buffer. De oranje lijn is de rente van nu: wie links van de lijn eindigt, valt af.&quot;,
+  legHolds:&quot;Nog betaalbaar&quot;,legFalls:&quot;Valt af&quot;,legRate:&quot;Rente nu&quot;,holds:&quot;Houdt stand tot&quot;,always:&quot;altijd&quot;,never:&quot;nu al niet&quot;,
+  bufHide:&quot;Getallen verbergen&quot;,bufShow:&quot;Getallen tonen&quot;,bufNow:&quot;rente nu {r}&quot;},
  en:{eyebrow:&quot;VOS5 · Broaden your subject · Teacher view&quot;,title:&quot;The Housing Check: market day&quot;,
   sub:&quot;Compare every group&#x27;s client on one screen. Apply a market shock and see whose advice flips.&quot;,
   beamer:&quot;Projector view&quot;,shockEyebrow:&quot;Market shock: extra interest&quot;,effRate:&quot;Effective mortgage rate&quot;,
@@ -1179,7 +1195,7 @@ const T={
   clientsH:&quot;Advice per group&quot;,clientsHint:&quot;Fill in each group&#x27;s client and the listing number they advised · click a card for the detailed analysis&quot;,
   reset:&quot;Restore examples&quot;,add:&quot;+ Add a group&#x27;s advice&quot;,remove:&quot;Remove&quot;,
   inc:&quot;Group&quot;,own:&quot;Client&quot;,price:&quot;Listing number&quot;,noHome:&quot;Enter a home&quot;,unknown:&quot;Unknown listing number&quot;,fits:&quot;Meets all wishes&quot;,gives:&quot;Gives up: {w}&quot;,misses:&quot;Misses: {w}&quot;,enterHome:&quot;Type the listing number this group advised (e.g. NH-057).&quot;,
-  maxMonthly:&quot;Max. monthly payment&quot;,monthly:&quot;Monthly cost of home&quot;,maxMortgage:&quot;Max. mortgage&quot;,maxPrice:&quot;Max. purchase price&quot;,room:&quot;Margin p/m&quot;,
+  maxMonthly:&quot;Max. monthly payment&quot;,monthly:&quot;Monthly cost of home&quot;,maxMortgage:&quot;Max. mortgage&quot;,maxPrice:&quot;Max. purchase price&quot;,room:&quot;Buffer per month&quot;,
   ok:&quot;Affordable&quot;,no:&quot;Not affordable&quot;,was:&quot;Was: {v}&quot;,
   cmpH:&quot;Maximum purchase price versus asking price&quot;,cmpLead:&quot;The bar is what the client can pay at most (mortgage + own funds). The tick is the asking price. If the tick sits beyond the bar, the home does not fit.&quot;,
   legMax:&quot;Max. purchase price&quot;,legPrice:&quot;Asking price&quot;,detailEyebrow:&quot;Detailed analysis&quot;,choose:&quot;Client&quot;,
@@ -1193,7 +1209,10 @@ const T={
   p_rate:&quot;Mortgage rate (base)&quot;,p_rate_h:&quot;Students look up a current rate&quot;,
   p_quote:&quot;Housing-cost ratio&quot;,p_quote_h:&quot;Share of gross income for housing&quot;,
   p_term:&quot;Term&quot;,p_term_h:&quot;Annuity mortgage&quot;,p_pg:&quot;House price growth per year&quot;,p_pg_h:&quot;Applied exponentially&quot;,
-  p_ig:&quot;Income growth per year&quot;,p_ig_h:&quot;Linear: fixed amount per year&quot;,yrs:&quot;years&quot;}
+  p_ig:&quot;Income growth per year&quot;,p_ig_h:&quot;Linear: fixed amount per year&quot;,yrs:&quot;years&quot;,
+  bufH:&quot;Buffer per group&quot;,bufLead:&quot;Up to which interest rate does the advised home stay affordable? From smallest to largest buffer. The orange line is the current rate: whoever ends left of the line drops out.&quot;,
+  legHolds:&quot;Still affordable&quot;,legFalls:&quot;Drops out&quot;,legRate:&quot;Current rate&quot;,holds:&quot;Holds up to&quot;,always:&quot;always&quot;,never:&quot;not even now&quot;,
+  bufHide:&quot;Hide numbers&quot;,bufShow:&quot;Show numbers&quot;,bufNow:&quot;rate now {r}&quot;}
 };
 const EXAMPLES=[
  {group:&quot;Group A&quot;,client:&quot;silva&quot;,listing:&quot;NH-057&quot;},
@@ -1231,7 +1250,7 @@ function hydrate(e){
 }
 
 const S={lang:&quot;nl&quot;,beamer:false,rate:.04,shock:0,quote:.25,term:30,pg:.04,ig:.025,
-  clients:EXAMPLES.map(c=&gt;hydrate({...c})),sel:0,ref:null};
+  clients:EXAMPLES.map(c=&gt;hydrate({...c})),sel:0,ref:null,bufHidden:false};
 const KEY=&quot;woningcheck-marktdag-v6&quot;;
 try{const d=JSON.parse(localStorage.getItem(KEY)||&quot;null&quot;);if(d){Object.assign(S,d);S.ref=null;S.clients=(S.clients||[]).map(hydrate)}}catch(e){}
 function save(){try{const {ref,...rest}=S;localStorage.setItem(KEY,JSON.stringify(rest))}catch(e){}}
@@ -1251,6 +1270,18 @@ function calc(c,rate){
   const monthly=loan/f, maxPrice=maxMortgage+c.own;
   return {eff,maxMonthly,maxMortgage,loan,monthly,maxPrice,room:maxMonthly-monthly,ok:c.valid===false?null:monthly&lt;=maxMonthly+1e-9};
 }
+/* Highest interest rate at which the advised home is still affordable (the group&#x27;s buffer) */
+function breakEven(c){
+  if(!c.valid)return null;
+  const maxMonthly=c.inc/12*S.quote, loan=Math.max(0,c.price-c.own);
+  if(loan&lt;=0)return Infinity;
+  const pay=r=&gt;loan/annuity(r,S.term);
+  if(pay(0)&gt;maxMonthly)return -Infinity;
+  let lo=0,hi=.5;if(pay(hi)&lt;=maxMonthly)return Infinity;
+  for(let k=0;k&lt;60;k++){const m=(lo+hi)/2;if(pay(m)&lt;=maxMonthly)lo=m;else hi=m}
+  return lo;
+}
+const beText=be=&gt;be===null?&quot;&quot;:be===Infinity?t(&quot;always&quot;):be===-Infinity?t(&quot;never&quot;):pct(be,2);
 function timeline(c){
   const f=annuity(S.rate+S.shock,S.term),rows=[];
   for(let y=0;y&lt;=10;y++){const price=c.price*Math.pow(1+S.pg,y),inc=c.inc+(c.step||0)*y;
@@ -1304,7 +1335,7 @@ function render(){
     rn.innerHTML=`&lt;span&gt;${t(&quot;refOn&quot;,{r:&quot;&lt;b&gt;&quot;+pct((S.ref.find(x=&gt;x)||{}).eff,2)+&quot;&lt;/b&gt;&quot;})}&lt;/span&gt;&lt;b style=&quot;color:var(--shock)&quot;&gt;${t(&quot;flipped&quot;,{n:flips})}&lt;/b&gt;`;
   }else rn.textContent=t(&quot;refOff&quot;);
   document.getElementById(&quot;clearSnap&quot;).hidden=!S.ref;
-  renderGrid(res);renderCmp(res);renderDetail();
+  renderBuf(res);renderGrid(res);renderCmp(res);renderDetail();
   prevOk=res.map(r=&gt;r.ok);save();
 }
 
@@ -1341,6 +1372,7 @@ function renderGrid(res){
       &lt;dt&gt;${t(&quot;maxMortgage&quot;)}&lt;/dt&gt;&lt;dd class=&quot;num&quot;&gt;${eur(r.maxMortgage)}&lt;/dd&gt;
       &lt;div class=&quot;key&quot; style=&quot;display:contents&quot;&gt;&lt;dt&gt;${t(&quot;maxPrice&quot;)}&lt;/dt&gt;&lt;dd class=&quot;num&quot;&gt;${eur(r.maxPrice)}${ref&amp;&amp;Math.abs(d)&gt;.5?`&lt;span class=&quot;delta ${d&gt;0?&quot;up&quot;:&quot;down&quot;}&quot;&gt;${sgn(d,eurK)}&lt;/span&gt;`:&quot;&quot;}&lt;/dd&gt;&lt;/div&gt;
       &lt;div class=&quot;key&quot; style=&quot;display:contents&quot;&gt;&lt;dt&gt;${t(&quot;room&quot;)}&lt;/dt&gt;&lt;dd class=&quot;num&quot; style=&quot;color:${r.room&gt;=0?&quot;var(--good)&quot;:&quot;var(--bad)&quot;}&quot;&gt;${sgn(r.room,eur)}&lt;/dd&gt;&lt;/div&gt;
+      &lt;div class=&quot;key&quot; style=&quot;display:contents&quot;&gt;&lt;dt&gt;${t(&quot;holds&quot;)}&lt;/dt&gt;&lt;dd class=&quot;num&quot;&gt;${beText(breakEven(c))}&lt;/dd&gt;&lt;/div&gt;
     &lt;/dl&gt;
     &lt;div class=&quot;cfoot&quot;&gt;&lt;button class=&quot;del&quot; data-del=&quot;${i}&quot;&gt;${t(&quot;remove&quot;)}&lt;/button&gt;&lt;/div&gt;`;
     el.addEventListener(&quot;click&quot;,e=&gt;{if(e.target.closest(&quot;input,button,select,label,option&quot;))return;if(S.sel===i)return;S.sel=i;render()});
@@ -1362,6 +1394,29 @@ function esc(s){return String(s).replace(/[&amp;&lt;&gt;&quot;]/g,m=&gt;({&quot;
 
 function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of[1,1.5,2,2.5,3,4,5,6,8,10])if(m*p&gt;=v)return m*p;return 10*p}
 
+function renderBuf(res){
+  const box=document.getElementById(&quot;bufChart&quot;),tg=document.getElementById(&quot;bufToggle&quot;);
+  tg.textContent=S.bufHidden?t(&quot;bufShow&quot;):t(&quot;bufHide&quot;);tg.setAttribute(&quot;aria-pressed&quot;,S.bufHidden);
+  const L=S.clients.map((c,i)=&gt;({c,r:res[i],i,be:breakEven(c)})).filter(x=&gt;x.c.valid);
+  if(!L.length){box.innerHTML=&quot;&quot;;return}
+  L.sort((a,b)=&gt;a.be-b.be);
+  const eff=S.rate+S.shock;
+  const fin=L.map(x=&gt;x.be).filter(v=&gt;isFinite(v));
+  const lo=Math.max(0,Math.floor((Math.min(S.rate,...fin)-.005)*200)/200), hi=Math.ceil((Math.max(eff,...fin)+.005)*200)/200;
+  const W=Math.max(560,box.clientWidth||800),LW=230,R=70,rowH=34,top=22,H=top+L.length*rowH+26;
+  const x=v=&gt;LW+(W-LW-R)*Math.min(1,Math.max(0,(v-lo)/(hi-lo)));
+  let s=`&lt;svg viewBox=&quot;0 0 ${W} ${H}&quot; width=&quot;${W}&quot; height=&quot;${H}&quot; role=&quot;img&quot; aria-label=&quot;${t(&quot;bufH&quot;)}&quot;&gt;`;
+  for(let v=lo;v&lt;=hi+1e-9;v+=.005){const xx=x(v);s+=`&lt;line x1=&quot;${xx}&quot; x2=&quot;${xx}&quot; y1=&quot;${top}&quot; y2=&quot;${H-22}&quot; stroke=&quot;var(--line)&quot;/&gt;&lt;text x=&quot;${xx}&quot; y=&quot;${H-6}&quot; text-anchor=&quot;middle&quot;&gt;${pct(v,1)}&lt;/text&gt;`}
+  L.forEach(({c,be,i},k)=&gt;{const y=top+k*rowH,ok=be&gt;=eff-1e-12;
+    s+=`&lt;text class=&quot;lbl&quot; x=&quot;${LW-10}&quot; y=&quot;${y+rowH/2+4}&quot; text-anchor=&quot;end&quot;&gt;${esc(c.name)} · ${esc(c.listing)}&lt;/text&gt;`;
+    const end=be===Infinity?W-R:be===-Infinity?LW:x(be);
+    s+=`&lt;rect x=&quot;${LW}&quot; y=&quot;${y+7}&quot; width=&quot;${Math.max(2,end-LW)}&quot; height=&quot;${rowH-14}&quot; rx=&quot;4&quot; fill=&quot;${ok?&quot;var(--good)&quot;:&quot;var(--bad)&quot;}&quot; opacity=&quot;${i===S.sel?1:.8}&quot;/&gt;`;
+    if(!S.bufHidden)s+=`&lt;text x=&quot;${end+6}&quot; y=&quot;${y+rowH/2+4}&quot; style=&quot;font-weight:600&quot;&gt;${beText(be)}&lt;/text&gt;`;
+  });
+  const ex=x(eff);
+  s+=`&lt;line x1=&quot;${ex}&quot; x2=&quot;${ex}&quot; y1=&quot;${top-6}&quot; y2=&quot;${H-22}&quot; stroke=&quot;var(--shock)&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;${ex}&quot; y=&quot;${top-9}&quot; text-anchor=&quot;middle&quot; style=&quot;fill:var(--shock);font-weight:700&quot;&gt;${t(&quot;bufNow&quot;,{r:pct(eff,1)})}&lt;/text&gt;`;
+  box.innerHTML=s+&quot;&lt;/svg&gt;&quot;;
+}
 function renderCmp(res){
   const box=document.getElementById(&quot;cmpChart&quot;);
   const L=S.clients.map((c,i)=&gt;({c,r:res[i],i})).filter(x=&gt;x.c.valid);
@@ -1424,6 +1479,7 @@ document.getElementById(&quot;lang-nl&quot;).onclick=()=&gt;{S.lang=&quot;nl&quo
 document.getElementById(&quot;lang-en&quot;).onclick=()=&gt;{S.lang=&quot;en&quot;;init()};
 document.getElementById(&quot;beamer&quot;).onclick=e=&gt;{S.beamer=!S.beamer;document.documentElement.classList.toggle(&quot;beamer&quot;,S.beamer);e.currentTarget.setAttribute(&quot;aria-pressed&quot;,S.beamer);render()};
 document.getElementById(&quot;shock&quot;).addEventListener(&quot;input&quot;,e=&gt;{S.shock=+e.target.value/100;render()});
+document.getElementById(&quot;bufToggle&quot;).addEventListener(&quot;click&quot;,()=&gt;{S.bufHidden=!S.bufHidden;render()});
 document.getElementById(&quot;snap&quot;).onclick=()=&gt;{S.ref=S.clients.map(c=&gt;calc(c));render()};
 document.getElementById(&quot;clearSnap&quot;).onclick=()=&gt;{S.ref=null;render()};
 document.getElementById(&quot;resetClients&quot;).onclick=()=&gt;{S.clients=EXAMPLES.map(c=&gt;hydrate({...c}));S.ref=null;S.sel=0;prevOk=null;render()};

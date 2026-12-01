@@ -183,6 +183,19 @@ select{font:inherit;border:1px solid var(--line);background:var(--sunk);color:va
     <div class="refnote" id="refnote"></div>
   </section>
 
+  <section class="panel" id="bufPanel">
+    <div class="sechead" style="align-items:flex-start">
+      <div><h2 data-t="bufH"></h2><p class="lead" data-t="bufLead" style="margin:4px 0 0"></p></div>
+      <button class="btn" id="bufToggle" aria-pressed="false"></button>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--good)"></i><span data-t="legHolds"></span></span>
+      <span><i style="background:var(--bad)"></i><span data-t="legFalls"></span></span>
+      <span><i style="background:var(--shock);height:12px;width:3px"></i><span data-t="legRate"></span></span>
+    </div>
+    <div class="chartbox" id="bufChart"></div>
+  </section>
+
   <section style="display:flex;flex-direction:column;gap:12px">
     <div class="sechead">
       <div><h2 data-t="clientsH"></h2><span class="eyebrow" data-t="clientsHint"></span></div>
@@ -239,7 +252,7 @@ const T={
   clientsH:"Advies per groep",clientsHint:"Vul per groep de klant en het geadviseerde woningnummer in · klik op een kaart voor de detailanalyse",
   reset:"Voorbeelden terugzetten",add:"+ Advies van een groep toevoegen",remove:"Verwijderen",
   inc:"Groep",own:"Klant",price:"Woningnummer",noHome:"Vul een woning in",unknown:"Onbekend woningnummer",fits:"Past bij alle wensen",gives:"Geeft op: {w}",misses:"Mist: {w}",enterHome:"Typ het woningnummer dat deze groep heeft geadviseerd (bijv. NH-057).",
-  maxMonthly:"Max. maandlast",monthly:"Maandlast woning",maxMortgage:"Max. hypotheek",maxPrice:"Max. koopprijs",room:"Ruimte p/m",
+  maxMonthly:"Max. maandlast",monthly:"Maandlast woning",maxMortgage:"Max. hypotheek",maxPrice:"Max. koopprijs",room:"Buffer per maand",
   ok:"Betaalbaar",no:"Niet betaalbaar",was:"Was: {v}",
   cmpH:"Maximale koopprijs tegenover vraagprijs",cmpLead:"De balk is wat de klant maximaal kan betalen (hypotheek + eigen geld). Het streepje is de vraagprijs. Valt het streepje buiten de balk, dan past de woning niet.",
   legMax:"Max. koopprijs",legPrice:"Vraagprijs",detailEyebrow:"Detailanalyse",choose:"Klant",
@@ -253,7 +266,10 @@ const T={
   p_rate:"Hypotheekrente (basis)",p_rate_h:"Leerlingen zoeken een actuele rente op",
   p_quote:"Woonquote",p_quote_h:"Deel van bruto inkomen voor woonlasten",
   p_term:"Looptijd",p_term_h:"Annuïteitenhypotheek",p_pg:"Huizenprijsgroei per jaar",p_pg_h:"Exponentieel toegepast",
-  p_ig:"Inkomensgroei per jaar",p_ig_h:"Lineair: vast bedrag per jaar",yrs:"jaar"},
+  p_ig:"Inkomensgroei per jaar",p_ig_h:"Lineair: vast bedrag per jaar",yrs:"jaar",
+  bufH:"Buffer per groep",bufLead:"Tot welke rente blijft het geadviseerde huis betaalbaar? Van kleinste naar grootste buffer. De oranje lijn is de rente van nu: wie links van de lijn eindigt, valt af.",
+  legHolds:"Nog betaalbaar",legFalls:"Valt af",legRate:"Rente nu",holds:"Houdt stand tot",always:"altijd",never:"nu al niet",
+  bufHide:"Getallen verbergen",bufShow:"Getallen tonen",bufNow:"rente nu {r}"},
  en:{eyebrow:"VOS5 · Broaden your subject · Teacher view",title:"The Housing Check: market day",
   sub:"Compare every group's client on one screen. Apply a market shock and see whose advice flips.",
   beamer:"Projector view",shockEyebrow:"Market shock: extra interest",effRate:"Effective mortgage rate",
@@ -263,7 +279,7 @@ const T={
   clientsH:"Advice per group",clientsHint:"Fill in each group's client and the listing number they advised · click a card for the detailed analysis",
   reset:"Restore examples",add:"+ Add a group's advice",remove:"Remove",
   inc:"Group",own:"Client",price:"Listing number",noHome:"Enter a home",unknown:"Unknown listing number",fits:"Meets all wishes",gives:"Gives up: {w}",misses:"Misses: {w}",enterHome:"Type the listing number this group advised (e.g. NH-057).",
-  maxMonthly:"Max. monthly payment",monthly:"Monthly cost of home",maxMortgage:"Max. mortgage",maxPrice:"Max. purchase price",room:"Margin p/m",
+  maxMonthly:"Max. monthly payment",monthly:"Monthly cost of home",maxMortgage:"Max. mortgage",maxPrice:"Max. purchase price",room:"Buffer per month",
   ok:"Affordable",no:"Not affordable",was:"Was: {v}",
   cmpH:"Maximum purchase price versus asking price",cmpLead:"The bar is what the client can pay at most (mortgage + own funds). The tick is the asking price. If the tick sits beyond the bar, the home does not fit.",
   legMax:"Max. purchase price",legPrice:"Asking price",detailEyebrow:"Detailed analysis",choose:"Client",
@@ -277,7 +293,10 @@ const T={
   p_rate:"Mortgage rate (base)",p_rate_h:"Students look up a current rate",
   p_quote:"Housing-cost ratio",p_quote_h:"Share of gross income for housing",
   p_term:"Term",p_term_h:"Annuity mortgage",p_pg:"House price growth per year",p_pg_h:"Applied exponentially",
-  p_ig:"Income growth per year",p_ig_h:"Linear: fixed amount per year",yrs:"years"}
+  p_ig:"Income growth per year",p_ig_h:"Linear: fixed amount per year",yrs:"years",
+  bufH:"Buffer per group",bufLead:"Up to which interest rate does the advised home stay affordable? From smallest to largest buffer. The orange line is the current rate: whoever ends left of the line drops out.",
+  legHolds:"Still affordable",legFalls:"Drops out",legRate:"Current rate",holds:"Holds up to",always:"always",never:"not even now",
+  bufHide:"Hide numbers",bufShow:"Show numbers",bufNow:"rate now {r}"}
 };
 const EXAMPLES=[
  {group:"Group A",client:"silva",listing:"NH-057"},
@@ -315,7 +334,7 @@ function hydrate(e){
 }
 
 const S={lang:"nl",beamer:false,rate:.04,shock:0,quote:.25,term:30,pg:.04,ig:.025,
-  clients:EXAMPLES.map(c=>hydrate({...c})),sel:0,ref:null};
+  clients:EXAMPLES.map(c=>hydrate({...c})),sel:0,ref:null,bufHidden:false};
 const KEY="woningcheck-marktdag-v6";
 try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d){Object.assign(S,d);S.ref=null;S.clients=(S.clients||[]).map(hydrate)}}catch(e){}
 function save(){try{const {ref,...rest}=S;localStorage.setItem(KEY,JSON.stringify(rest))}catch(e){}}
@@ -335,6 +354,18 @@ function calc(c,rate){
   const monthly=loan/f, maxPrice=maxMortgage+c.own;
   return {eff,maxMonthly,maxMortgage,loan,monthly,maxPrice,room:maxMonthly-monthly,ok:c.valid===false?null:monthly<=maxMonthly+1e-9};
 }
+/* Highest interest rate at which the advised home is still affordable (the group's buffer) */
+function breakEven(c){
+  if(!c.valid)return null;
+  const maxMonthly=c.inc/12*S.quote, loan=Math.max(0,c.price-c.own);
+  if(loan<=0)return Infinity;
+  const pay=r=>loan/annuity(r,S.term);
+  if(pay(0)>maxMonthly)return -Infinity;
+  let lo=0,hi=.5;if(pay(hi)<=maxMonthly)return Infinity;
+  for(let k=0;k<60;k++){const m=(lo+hi)/2;if(pay(m)<=maxMonthly)lo=m;else hi=m}
+  return lo;
+}
+const beText=be=>be===null?"":be===Infinity?t("always"):be===-Infinity?t("never"):pct(be,2);
 function timeline(c){
   const f=annuity(S.rate+S.shock,S.term),rows=[];
   for(let y=0;y<=10;y++){const price=c.price*Math.pow(1+S.pg,y),inc=c.inc+(c.step||0)*y;
@@ -388,7 +419,7 @@ function render(){
     rn.innerHTML=`<span>${t("refOn",{r:"<b>"+pct((S.ref.find(x=>x)||{}).eff,2)+"</b>"})}</span><b style="color:var(--shock)">${t("flipped",{n:flips})}</b>`;
   }else rn.textContent=t("refOff");
   document.getElementById("clearSnap").hidden=!S.ref;
-  renderGrid(res);renderCmp(res);renderDetail();
+  renderBuf(res);renderGrid(res);renderCmp(res);renderDetail();
   prevOk=res.map(r=>r.ok);save();
 }
 
@@ -425,6 +456,7 @@ function renderGrid(res){
       <dt>${t("maxMortgage")}</dt><dd class="num">${eur(r.maxMortgage)}</dd>
       <div class="key" style="display:contents"><dt>${t("maxPrice")}</dt><dd class="num">${eur(r.maxPrice)}${ref&&Math.abs(d)>.5?`<span class="delta ${d>0?"up":"down"}">${sgn(d,eurK)}</span>`:""}</dd></div>
       <div class="key" style="display:contents"><dt>${t("room")}</dt><dd class="num" style="color:${r.room>=0?"var(--good)":"var(--bad)"}">${sgn(r.room,eur)}</dd></div>
+      <div class="key" style="display:contents"><dt>${t("holds")}</dt><dd class="num">${beText(breakEven(c))}</dd></div>
     </dl>
     <div class="cfoot"><button class="del" data-del="${i}">${t("remove")}</button></div>`;
     el.addEventListener("click",e=>{if(e.target.closest("input,button,select,label,option"))return;if(S.sel===i)return;S.sel=i;render()});
@@ -446,6 +478,29 @@ function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;","
 
 function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of[1,1.5,2,2.5,3,4,5,6,8,10])if(m*p>=v)return m*p;return 10*p}
 
+function renderBuf(res){
+  const box=document.getElementById("bufChart"),tg=document.getElementById("bufToggle");
+  tg.textContent=S.bufHidden?t("bufShow"):t("bufHide");tg.setAttribute("aria-pressed",S.bufHidden);
+  const L=S.clients.map((c,i)=>({c,r:res[i],i,be:breakEven(c)})).filter(x=>x.c.valid);
+  if(!L.length){box.innerHTML="";return}
+  L.sort((a,b)=>a.be-b.be);
+  const eff=S.rate+S.shock;
+  const fin=L.map(x=>x.be).filter(v=>isFinite(v));
+  const lo=Math.max(0,Math.floor((Math.min(S.rate,...fin)-.005)*200)/200), hi=Math.ceil((Math.max(eff,...fin)+.005)*200)/200;
+  const W=Math.max(560,box.clientWidth||800),LW=230,R=70,rowH=34,top=22,H=top+L.length*rowH+26;
+  const x=v=>LW+(W-LW-R)*Math.min(1,Math.max(0,(v-lo)/(hi-lo)));
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${t("bufH")}">`;
+  for(let v=lo;v<=hi+1e-9;v+=.005){const xx=x(v);s+=`<line x1="${xx}" x2="${xx}" y1="${top}" y2="${H-22}" stroke="var(--line)"/><text x="${xx}" y="${H-6}" text-anchor="middle">${pct(v,1)}</text>`}
+  L.forEach(({c,be,i},k)=>{const y=top+k*rowH,ok=be>=eff-1e-12;
+    s+=`<text class="lbl" x="${LW-10}" y="${y+rowH/2+4}" text-anchor="end">${esc(c.name)} · ${esc(c.listing)}</text>`;
+    const end=be===Infinity?W-R:be===-Infinity?LW:x(be);
+    s+=`<rect x="${LW}" y="${y+7}" width="${Math.max(2,end-LW)}" height="${rowH-14}" rx="4" fill="${ok?"var(--good)":"var(--bad)"}" opacity="${i===S.sel?1:.8}"/>`;
+    if(!S.bufHidden)s+=`<text x="${end+6}" y="${y+rowH/2+4}" style="font-weight:600">${beText(be)}</text>`;
+  });
+  const ex=x(eff);
+  s+=`<line x1="${ex}" x2="${ex}" y1="${top-6}" y2="${H-22}" stroke="var(--shock)" stroke-width="3"/><text x="${ex}" y="${top-9}" text-anchor="middle" style="fill:var(--shock);font-weight:700">${t("bufNow",{r:pct(eff,1)})}</text>`;
+  box.innerHTML=s+"</svg>";
+}
 function renderCmp(res){
   const box=document.getElementById("cmpChart");
   const L=S.clients.map((c,i)=>({c,r:res[i],i})).filter(x=>x.c.valid);
@@ -508,6 +563,7 @@ document.getElementById("lang-nl").onclick=()=>{S.lang="nl";init()};
 document.getElementById("lang-en").onclick=()=>{S.lang="en";init()};
 document.getElementById("beamer").onclick=e=>{S.beamer=!S.beamer;document.documentElement.classList.toggle("beamer",S.beamer);e.currentTarget.setAttribute("aria-pressed",S.beamer);render()};
 document.getElementById("shock").addEventListener("input",e=>{S.shock=+e.target.value/100;render()});
+document.getElementById("bufToggle").addEventListener("click",()=>{S.bufHidden=!S.bufHidden;render()});
 document.getElementById("snap").onclick=()=>{S.ref=S.clients.map(c=>calc(c));render()};
 document.getElementById("clearSnap").onclick=()=>{S.ref=null;render()};
 document.getElementById("resetClients").onclick=()=>{S.clients=EXAMPLES.map(c=>hydrate({...c}));S.ref=null;S.sel=0;prevOk=null;render()};
