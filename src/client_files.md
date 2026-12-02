@@ -5,9 +5,9 @@ subtitle: "VOS5 · Noord-Holland · fictional clients"
 
 # How to use these files
 
-Every group calculates all eight clients with their own model. Each group then writes the full advice in English for one client only, assigned by the teacher.
+Every pair calculates all fifteen clients with their own model. Each pair then writes the full advice in English for one client only, assigned by the teacher. In a smaller class, the teacher uses clients 1 to 8 first.
 
-All eight clients are international newcomers moving to Noord-Holland for work. They write in English and expect advice in English. None of them has chosen a home yet: they describe their wishes, and the students search the housing database (240 homes) for homes that fit.
+All fifteen clients are international newcomers moving to Noord-Holland for work. They write in English and expect advice in English. None of them has chosen a home yet: they describe their wishes, and the students search the housing database (240 homes) for homes that fit.
 
 For some clients, a home exists that meets every wish. Other clients will have to give up one wish. Students do not know in advance which situation applies.
 
@@ -23,6 +23,13 @@ Each e-mail also contains details that do not matter for the model, and some tha
 | 6. Amira Haddad | Lebanon | Alkmaar |
 | 7. Ji-woo Park and Daniel Reyes | South Korea / Philippines | Amsterdam |
 | 8. Sophie Tremblay | Canada | Hilversum |
+| 9. Ravi and Priya Nair | India | Dijk en Waard (Heerhugowaard) |
+| 10. Lucas Martin | France | Zaanstad |
+| 11. Ingrid Larsen | Norway | Amstelveen |
+| 12. Carlos Mendoza and Ana Ruiz | Mexico / Spain | Purmerend |
+| 13. Elif and Yusuf Demir | Turkey | Hoorn |
+| 14. Mei Chen | Taiwan | Amsterdam or nearby |
+| 15. Thomas and Grace O'Brien | Ireland | Hoorn |
 
 All people, homes and figures are fictional.
 
@@ -274,3 +281,204 @@ Is buying a home realistic for me? If not, what would you advise?
 
 Merci and thank you,
 Sophie
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Client 9: Ravi and Priya Nair
+
+**From:** Ravi Nair
+**Subject:** Family home in Heerhugowaard
+
+Dear advisor,
+
+My wife Priya and I are moving from Bangalore to the Netherlands in February, together with our son Arjun (7) and our daughter Meera (3). I will work as a data engineer at an energy company in Alkmaar. Priya is a pharmacist, and she will work three days a week at a pharmacy in Heerhugowaard.
+
+I have a permanent contract. Priya starts with a contract for one year. Together we earn **€88,000 gross per year**, and we have saved **€30,000** for a house.
+
+These are our wishes:
+
+- We want to live **in Heerhugowaard** (Dijk en Waard), close to Priya's work.
+- We want **a house**, not an apartment.
+- We need **a garden** for the children.
+- We would like to be **no more than 2 km from a train station**, because I take the train to Alkmaar every day.
+- We would love **four bedrooms**, so my mother has her own room when she visits us every winter.
+
+We send €300 to my parents in Kochi every month, and we want to keep doing that. We do not have a car yet. I play cricket, and Priya is a very good cook.
+
+Can we afford a house in Heerhugowaard? And if we cannot have everything, which wish should we give up?
+
+Kind regards,
+Ravi Nair
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Client 10: Lucas Martin
+
+**From:** Lucas Martin
+**Subject:** Apartment in Zaanstad
+
+Dear advisor,
+
+I am a food technologist from Lyon. In April I start a permanent job at a cocoa factory in Zaandam. My salary is **€54,000 gross per year**. I have **€45,000** for a home: €25,000 is my own savings, and €20,000 is a gift from my grandmother.
+
+These are my wishes:
+
+- I want to live **in Zaanstad**, so I can cycle to work. I start at six in the morning!
+- I would like **two bedrooms**: one for me, and one for my guitars and for guests.
+- I would really like **a balcony or a roof terrace**.
+- I would like to be **no more than 1 km from a train station**, because I visit my girlfriend Camille in Paris twice a month.
+
+I still pay €150 per month for my student loan in France, until 2029. I do not have a car. I play the electric guitar, but always with headphones, so the neighbours will not hear me.
+
+How much can I spend, and which homes would you advise?
+
+Merci beaucoup,
+Lucas Martin
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Client 11: Ingrid Larsen
+
+**From:** Ingrid Larsen
+**Subject:** Home in Amstelveen for my daughter and me
+
+Dear advisor,
+
+I am an air traffic controller from Bergen, Norway. In January I start a permanent job at Schiphol. My salary is **€82,000 gross per year**. I sold my apartment in Bergen, so I have **€70,000** for a new home.
+
+I am a single mother. My daughter Nora (11) will go to the international school in Amstelveen. The school costs about €800 per month. We also have a very calm cat, Ola.
+
+These are my wishes:
+
+- We want to live **in Amstelveen**, close to Nora's school and to Schiphol.
+- I need **two bedrooms**, one for me and one for Nora.
+- I would like **some outdoor space**: a balcony, a roof terrace or a small garden.
+
+I work in shifts, also at night. That is why I lease an electric car for €390 per month: there is no bus at night. A place to charge it would be very useful.
+
+What can I afford in Amstelveen?
+
+Best regards,
+Ingrid Larsen
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Client 12: Carlos Mendoza and Ana Ruiz
+
+**From:** Carlos Mendoza
+**Subject:** A home in Purmerend before our baby arrives
+
+Dear advisor,
+
+My partner Ana and I are moving from Madrid to the Netherlands in March. I am from Mexico and Ana is from Spain. Our first baby will be born in May!
+
+I will work as a civil engineer at a construction company in Amsterdam, with a permanent contract. My salary is **€67,000 gross per year**. Ana is a physiotherapist, but she first has to learn Dutch and get her diploma recognised. That will take about a year, so for now we only have my income. We have saved **€25,000**.
+
+These are our wishes:
+
+- We want to live **in Purmerend**. Amsterdam is too expensive, and we have friends in Purmerend.
+- We must be **no more than 1.5 km from a train station**, because I take the train to Amsterdam every day.
+- We would like **three bedrooms**: one for us, one for the baby and one where Ana can study.
+- We would love **a garden** for later, when our child is older.
+
+We do not have a car. I play basketball, and Ana loves dancing.
+
+Can we buy a home with only my income? And if not everything is possible, what should we give up?
+
+Kind regards,
+Carlos Mendoza
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Client 13: Elif and Yusuf Demir
+
+**From:** Elif Demir
+**Subject:** Family house in Hoorn
+
+Dear advisor,
+
+My husband Yusuf and I are moving from Izmir to Hoorn in January, with our three children: Zeynep (12), Emir (8) and Can (4). I will work as a medical equipment technician at the hospital in Hoorn. I have a permanent contract and I earn €62,000 gross per year.
+
+Yusuf is a translator (Turkish and English). He works for himself, from home. He earns about €16,000 per year, but it is different every year. Together that is about **€78,000 gross per year**. We have saved **€10,000**.
+
+These are our wishes:
+
+- We want to live **in Hoorn**, because sometimes I have to be at the hospital quickly.
+- We need **a house**. An apartment is too small and too noisy with three children.
+- We need **three bedrooms**: the two boys can share a room.
+- We would like **a garden**, so the children can play outside.
+
+Yusuf repairs old bicycles as a hobby, so a shed would be nice, but it is not a must. We have an old car that we will bring with us.
+
+How much can we spend? We know our savings are not very high. Is that a problem?
+
+Kind regards,
+Elif Demir
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Client 14: Mei Chen
+
+**From:** Mei Chen
+**Subject:** Small apartment near Amsterdam
+
+Dear advisor,
+
+I am a climate researcher from Taipei. In February I start working at a university in Amsterdam. My contract is for **three years**, and my salary is **€52,000 gross per year**. I have **€35,000** in savings.
+
+These are my wishes:
+
+- I would love to live **in Amsterdam**, but a town with a short train ride to Amsterdam is also fine.
+- I must live **no more than 1 km from a train station**. I take the train every day, and I cannot cycle yet (I am learning!).
+- I would like **a balcony**, to sit in the sun and grow some herbs.
+
+I live alone, so one bedroom is enough. I play the piano, so I hope the walls are not too thin. I love hiking, but I have heard the Netherlands is very flat!
+
+Can I buy an apartment with a contract for three years? And where can I afford one?
+
+Kind regards,
+Mei Chen
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Client 15: Thomas and Grace O'Brien
+
+**From:** Grace O'Brien
+**Subject:** Apartment in Hoorn, close to our grandchildren
+
+Dear advisor,
+
+My husband Thomas and I are moving from Cork, Ireland, to Hoorn in April. Our daughter Siobhan lives in Hoorn with her husband and our two grandchildren (5 and 7), and we want to be close to them.
+
+Thomas is a mechanical engineer. He has a permanent job at a company in Hoorn, and he will retire in six years, when he is 67. I teach music two days a week. Together we earn **€76,000 gross per year**.
+
+We sold our house in Cork for €180,000. We want to put **€60,000** into the new home and keep the rest for our retirement.
+
+These are our wishes:
+
+- We want to live **in Hoorn**, close to our family.
+- We want **an apartment**, preferably with a lift. We are 59 and 61, and we want to stay in this home when we are older.
+- We would like **three bedrooms**, so the grandchildren can stay with us.
+- We would like **a balcony, a roof terrace or a small garden**. I love plants.
+- We would like to be **no more than 2 km from the station**, but that is not very important: we have a car.
+
+Thomas loves sailing, and Hoorn has a lovely harbour!
+
+Can we still afford the mortgage after Thomas retires? And should we put more of our money into the home?
+
+Warm regards,
+Grace O'Brien

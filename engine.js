@@ -163,7 +163,7 @@
       else if (["F", "G"].includes(h.label)) s += ` The energy label is ${h.label}. Is that a problem?`;
       if (c.id === "tanaka" && h.year < 1960) s += " An older building probably has thick walls, which is good for my cello!";
       if (c.id === "kowalski" && h.type === "Corner house") s += " And a corner house, my first idea!";
-      const SMALL = { silva: 95, tanaka: 45, mensah: 80, hughes: 90, kowalski: 90, haddad: 62, park: 105, tremblay: 58 };
+      const SMALL = { silva: 95, tanaka: 45, mensah: 80, hughes: 90, kowalski: 90, haddad: 62, park: 105, tremblay: 58, nair: 100, martin: 62, larsen: 72, mendoza: 82, demir: 100, chen: 42, obrien: 92 };
       if (h.m2 < (SMALL[c.id] || 0)) s += ` It is a bit small for ${P.us}, but ${P.we} could live with it.`;
       if (h.year >= 2010) s += ` It is a new home, so ${P.we} would not need to do any work.`;
       if (saidTooExp) s += ` You say it is too expensive for ${P.us}? That is a pity.`;
@@ -214,14 +214,14 @@
     if (ALLOW[key]) return ALLOW[key];
     const s = new Set();
     const addWords = str => String(str || "").toLowerCase().split(/[^a-zà-ÿ'-]+/).forEach(w => w && s.add(w));
-    [c.name, c.short, c.sign, c.from, advisor, "Biscoito Pip Marmalade Joana Kwame Lena Marta Ji-woo Daniel Mateus Aiko Olivia Tomasz Amira Sophie Silva Tanaka Mensah Becker Hughes Kowalski Haddad Park Reyes Tremblay Kerkelanden Overwhere Weidevenne Schalkwijk Julianadorp Huiswaard Oudorp Krommenie IJmuiden NHG BKR Nibud Funda Kadaster"].forEach(addWords);
+    [c.name, c.short, c.sign, c.from, advisor, "Biscoito Pip Marmalade Joana Kwame Lena Marta Ji-woo Daniel Mateus Aiko Olivia Tomasz Amira Sophie Silva Tanaka Mensah Becker Hughes Kowalski Haddad Park Reyes Tremblay Kerkelanden Overwhere Weidevenne Schalkwijk Julianadorp Huiswaard Oudorp Krommenie IJmuiden NHG BKR Nibud Funda Kadaster Ravi Priya Nair Arjun Meera Kochi Bangalore Lucas Camille Lyon Ingrid Larsen Nora Ola Bergen Carlos Mendoza Ana Ruiz Madrid Elif Yusuf Demir Zeynep Emir Izmir Mei Chen Taipei Taiwan Thomas Grace Brien O'Brien Siobhan Cork Heerhugowaard Zaandam Wormerveer Middenhoven Westwijk Groenelaan Gors Risdam Kersenboogerd Bankras Schiphol"].forEach(addWords);
     Object.values(homes || {}).forEach(h => { addWords(h.city); addWords(h.area); addWords(h.street); });
     CITY_NAMES.forEach(addWords);
     return (ALLOW[key] = s);
   }
   // How the client should be addressed in a formal e-mail, and the first names that are too personal for a new client
-  const FORMAL = { silva: "Mr Silva", tanaka: "Ms Tanaka", mensah: "Ms Becker", hughes: "Ms Hughes", kowalski: "Mr Kowalski", haddad: "Ms Haddad", park: "Mr Reyes", tremblay: "Ms Tremblay" };
-  const FIRST_NAMES = "Mateus Joana Aiko Kwame Lena Olivia Tomasz Marta Amira Daniel Ji-woo Sophie".split(" ");
+  const FORMAL = { silva: "Mr Silva", tanaka: "Ms Tanaka", mensah: "Ms Becker", hughes: "Ms Hughes", kowalski: "Mr Kowalski", haddad: "Ms Haddad", park: "Mr Reyes", tremblay: "Ms Tremblay", nair: "Mr Nair", martin: "Mr Martin", larsen: "Ms Larsen", mendoza: "Mr Mendoza", demir: "Ms Demir", chen: "Ms Chen", obrien: "Ms O'Brien" };
+  const FIRST_NAMES = "Mateus Joana Aiko Kwame Lena Olivia Tomasz Marta Amira Daniel Ji-woo Sophie Ravi Priya Lucas Ingrid Carlos Ana Elif Yusuf Mei Thomas Grace".split(" ");
   function checkOpts(c, homes, advisor) {
     return { allow: allowFor(c, homes, advisor), formal: FORMAL[c.id] || ("Mr " + String(c.name).split(" ").pop()), firstNames: FIRST_NAMES };
   }

@@ -1,4 +1,4 @@
-"""Build index.html: one self-contained file with the Client Inbox and the Market day dashboard.
+"""Build index.html: one self-contained file with the Client Inbox and the teacher dashboard.
 
 Run from the repository root:  python3 src/build_site.py
 Sources: src/inbox.html, src/marktdag.html, data.js, words.js, language.js, engine.js
@@ -57,12 +57,12 @@ iframe{{flex:1;width:100%;border:0;display:block;background:var(--bg)}}
   <span class="brand">The Housing Check</span>
   <div class="tabs" role="tablist" aria-label="Choose a tool">
     <button role="tab" id="tab-inbox" aria-selected="true" aria-controls="inbox">Client Inbox · students</button>
-    <button role="tab" id="tab-teacher" aria-selected="false" aria-controls="teacher">Market day · teacher</button>
+    <button role="tab" id="tab-teacher" aria-selected="false" aria-controls="teacher">Dashboard · teacher</button>
   </div>
-  <a class="dl" id="dl" href="index.html" download="The_Housing_Check.html" title="Save this whole site as one file that works offline">Download as one file</a>
+  <a class="dl" id="dl" href="index.html" download="The Housing Check.html" title="Save this whole site as one file that works offline">Download as one file</a>
 </div>
 <iframe id="inbox" title="Client Inbox" srcdoc="{html.escape(inbox, quote=True)}"></iframe>
-<iframe id="teacher" title="Market day dashboard" hidden srcdoc="{html.escape(dash, quote=True)}"></iframe>
+<iframe id="teacher" title="Teacher dashboard" hidden srcdoc="{html.escape(dash, quote=True)}"></iframe>
 <script>
 function show(which) {{
   const t = which === "teacher";
@@ -85,5 +85,5 @@ open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(shell)
 open(os.path.join(ROOT, "marktdag.html"), "w", encoding="utf-8").write(
   '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Housing Check</title>'
   '<meta http-equiv="refresh" content="0; url=./#teacher"></head>'
-  '<body><p>The market day dashboard has moved: <a href="./#teacher">open it here</a>.</p></body></html>\n')
+  '<body><p>The teacher dashboard has moved: <a href="./#teacher">open it here</a>.</p></body></html>\n')
 print("index.html", round(len(shell) / 1024), "KB")

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Woningcheck Marktdag</title>
+<title>Woningcheck Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
@@ -243,7 +243,7 @@ select{font:inherit;border:1px solid var(--line);background:var(--sunk);color:va
 
 <script>
 const T={
- nl:{eyebrow:"VOS5 · Verruim je vak · Docentenweergave",title:"De Woningcheck: marktdag",
+ nl:{eyebrow:"VOS5 · Verruim je vak · Docentenweergave",title:"De Woningcheck: dashboard slotles",
   sub:"Vergelijk de klanten van alle groepen in één scherm. Zet een marktschok en zie welk advies omslaat.",
   beamer:"Beamerweergave",shockEyebrow:"Marktschok: extra rente",effRate:"Effectieve hypotheekrente",
   snap:"Leg huidige stand vast",clearSnap:"Referentie wissen",canBuy:"Adviezen die nog betaalbaar zijn",
@@ -270,7 +270,7 @@ const T={
   bufH:"Buffer per groep",bufLead:"Tot welke rente blijft het geadviseerde huis betaalbaar? Van kleinste naar grootste buffer. De oranje lijn is de rente van nu: wie links van de lijn eindigt, valt af.",
   legHolds:"Nog betaalbaar",legFalls:"Valt af",legRate:"Rente nu",holds:"Houdt stand tot",always:"altijd",never:"nu al niet",
   bufHide:"Getallen verbergen",bufShow:"Getallen tonen",bufNow:"rente nu {r}"},
- en:{eyebrow:"VOS5 · Broaden your subject · Teacher view",title:"The Housing Check: market day",
+ en:{eyebrow:"VOS5 · Broaden your subject · Teacher view",title:"The Housing Check: final lesson dashboard",
   sub:"Compare every group's client on one screen. Apply a market shock and see whose advice flips.",
   beamer:"Projector view",shockEyebrow:"Market shock: extra interest",effRate:"Effective mortgage rate",
   snap:"Lock current state",clearSnap:"Clear reference",canBuy:"Advice that is still affordable",
@@ -311,7 +311,7 @@ const EXAMPLES=[
  {group:"Group J",client:"tremblay",listing:"NH-086"}
 ];
 const HCD=window.HC_DATA||{clients:[],homes:{}};
-const INCOME={silva:[95000,40000,2375],tanaka:[72000,60000,1800],mensah:[110000,25000,2750],hughes:[48000,90000,1200],kowalski:[78000,30000,1950],haddad:[65000,15000,1625],park:[140000,80000,3500],tremblay:[58000,35000,1450]};
+const INCOME={silva:[95000,40000,2375],tanaka:[72000,60000,1800],mensah:[110000,25000,2750],hughes:[48000,90000,1200],kowalski:[78000,30000,1950],haddad:[65000,15000,1625],park:[140000,80000,3500],tremblay:[58000,35000,1450],nair:[88000,30000,2200],martin:[54000,45000,1350],larsen:[82000,70000,2050],mendoza:[67000,25000,1675],demir:[78000,10000,1950],chen:[52000,35000,1300],obrien:[76000,60000,1900]};
 function normId(s){const m=String(s||"").match(/(\d{1,3})/);return m?"NH-"+String(+m[1]).padStart(3,"0"):""}
 function wishOk(h,w){const x=h[w.f];return w.op==="in"?w.v.includes(x):w.op==="notin"?!w.v.includes(x):w.op===">="?x>=w.v:x<=w.v}
 function hydrate(e){

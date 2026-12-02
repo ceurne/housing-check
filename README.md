@@ -8,10 +8,10 @@ Everything is in **one self-contained file**, `index.html`, with two tabs:
 
 | Tab | For | What it does |
 |---|---|---|
-| Client Inbox | Students | Students enter their name or group, choose their client from a menu, and e-mail one of eight fictional clients in English. Clients answer questions about their wishes, money, plans and situation, and react positively or negatively when a student proposes a home by its listing number (NH-001 to NH-240). |
-| Market day | Teacher | Shows each group's advice side by side and lets the teacher apply an interest-rate shock to see whose advice flips. Open it directly with `#teacher` at the end of the link. |
+| Client Inbox | Students | Students enter their name or group, choose their client from a menu, and e-mail one of fifteen fictional clients in English. Clients answer questions about their wishes, money, plans and situation, and react positively or negatively when a student proposes a home by its listing number (NH-001 to NH-240). |
+| Dashboard | Teacher | Shows each group's advice side by side and lets the teacher apply an interest-rate shock to see whose advice flips. Open it directly with `#teacher` at the end of the link. |
 
-Use **Download as one file** at the top of the site to save `The_Housing_Check.html`. It works offline: open it by double-clicking. (`marktdag.html` only redirects to the Market day tab.)
+Use **Download as one file** at the top of the site to save `The Housing Check.html`. It works offline: open it by double-clicking. (`marktdag.html` only redirects to the dashboard tab.)
 
 ## How the Client Inbox works
 

@@ -412,3 +412,7 @@ COMMON = dict(
   unknownListing="I could not find {id} in the list of homes. Could you check the number?",
   bedroomsDefault="{We} need the number of bedrooms in {our} first e-mail.",
 )
+
+# Clients 9-15 (added for classes that work in pairs: 15 clients for 15 pairs).
+from clients_new import NEW_CLIENTS as _NEW
+CLIENTS.extend(_NEW)
